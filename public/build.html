@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ubuntu-mono/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ubuntu-mono/700.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 </head>
@@ -34,6 +36,10 @@
                 <a href="#nextgen-tasks" class="toc-item toc-subitem">
                     <span class="toc-dot"></span>
                     <span class="toc-text">可用任务</span>
+                </a>
+                <a href="#nextgen-webui" class="toc-item toc-subitem">
+                    <span class="toc-dot"></span>
+                    <span class="toc-text">Neo UI 与打包</span>
                 </a>
                 <a href="#nextgen-isolated" class="toc-item toc-subitem">
                     <span class="toc-dot"></span>
@@ -72,6 +78,10 @@
                     <span class="toc-dot"></span>
                     <span class="toc-text">Available Tasks</span>
                 </a>
+                <a href="#nextgen-webui" class="toc-item toc-subitem">
+                    <span class="toc-dot"></span>
+                    <span class="toc-text">Neo UI &amp; Packaging</span>
+                </a>
                 <a href="#nextgen-isolated" class="toc-item toc-subitem">
                     <span class="toc-dot"></span>
                     <span class="toc-text">Isolated Builds</span>
@@ -91,8 +101,9 @@
         </aside>
 
         <div class="topbar">
-            <a class="brand" href="index.html">
-                <img src="resources/org.prismlauncher.PrismLauncher.logo-darkmode.svg" alt="Luna Launcher">
+            <a class="brand" href="index.html" aria-label="Luna Launcher">
+                <img class="brand-icon" src="resources/org.lunalauncher.LunaLauncher.svg" alt="">
+                <span class="brand-wordmark"><span>Luna</span><span>Launcher</span></span>
             </a>
             <nav class="nav" aria-label="导航">
                 <a href="index.html#features" data-i18n="nav.features">特性</a>
@@ -166,7 +177,22 @@ pixi run install</code></pre>
                     </tbody>
                 </table>
 
-                <p data-i18n-html="build.nextgen.profile_note">可通过 <code>--profile debug</code> 切换构建配置（默认 <code>release</code>）。</p>
+                <p data-i18n-html="build.nextgen.profile_note">可通过传入 <code>debug</code> 切换构建配置，例如 <code>pixi run build debug</code>（默认 <code>release</code>）。</p>
+
+                <h3 id="nextgen-webui" data-i18n="build.nextgen.webui.title">Neo UI 与跨平台打包</h3>
+                <p data-i18n-html="build.nextgen.webui.desc">标准的 <code>pixi run install</code> 仅构建 Classic UI；如需一并构建基于 Tauri + Vue 的 <strong>Neo UI</strong> 或生成分发安装包，请使用下方任务（详见 <a href="https://github.com/AndreaFrederica/LunaLauncher/blob/meson/docs/WEBUI-DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">Web UI 开发文档</a>）：</p>
+                <div class="code-block">
+                    <button type="button" class="copy-btn">复制</button>
+                    <pre><code><span class="code-comment"># 一键配置、编译、安装并运行 Neo UI + Classic UI</span>
+pixi run install-webui
+pixi run run-webui
+<span class="code-comment"># 仅前端浏览器预览（热更新）</span>
+pixi run webui-dev
+<span class="code-comment"># 打包分发产物（按平台选择）</span>
+pixi run package-sfx-webui         <span class="code-comment"># Windows SFX 安装器</span>
+pixi run package-appimage-webui    <span class="code-comment"># Linux AppImage</span>
+pixi run package-flatpak-webui     <span class="code-comment"># Linux Flatpak（含 Java 21）</span></code></pre>
+                </div>
 
                 <h3 data-i18n="build.nextgen.offline.title">离线测试构建（仅用于自动化测试）</h3>
                 <div class="code-block">
@@ -305,9 +331,10 @@ cmake --install build --config Debug
 cmake --install build --config Debug --component portable</code></pre>
                 </div>
                 <p class="note" data-i18n-html="build.windows.msvc_manual.note">注意：Qt 5 构建时需要手动复制 OpenSSL DLL：<code>robocopy C:\Qt\Tools\OpenSSL\Win_x64\bin\ install libcrypto-1_1-x64.dll libssl-1_1-x64.dll</code></p>
-            </section>
 
-            <section class="build-section" id="linux">
+                <hr class="build-divider">
+
+                <div class="build-section" id="linux">
                 <h2 data-i18n="build.linux.title">Linux 构建</h2>
 
                 <h3 id="linux-prereq" data-i18n="build.linux.prereq.title">构建依赖</h3>
@@ -343,9 +370,9 @@ cmake --build build
 cmake --install build</code></pre>
                 </div>
                 <p class="note" data-i18n-html="build.linux.system_note">构建 Linux 软件包时使用 <code>/usr</code>，个人构建使用 <code>/usr/local</code>。</p>
-            </section>
+                </div>
 
-            <section class="build-section" id="macos">
+                <div class="build-section" id="macos">
                 <h2 data-i18n="build.macos.title">macOS 构建</h2>
 
                 <h3 id="macos-prereq" data-i18n="build.macos.prereq.title">安装前置要求</h3>
@@ -384,17 +411,17 @@ cmake --build build
 cmake --install build</code></pre>
                 </div>
                 <p class="note" data-i18n-html="build.macos.sign_note">注意：最终应用包可能由于代码签名问题无法运行，需要使用 <code>codesign -fs -</code> 修复。</p>
-            </section>
+                </div>
 
-            <section class="build-section" id="output">
+                <div class="build-section" id="output">
                 <h2 data-i18n="build.output.title">构建输出</h2>
                 <ul class="build-list">
                     <li data-i18n-html="build.output.install">标准构建：install/ 目录</li>
                     <li data-i18n-html="build.output.portable">便携版：使用 --component portable 参数</li>
                 </ul>
-            </section>
+                </div>
 
-            <section class="build-section" id="upstream">
+                <div class="build-section" id="upstream">
                 <h2 data-i18n="build.upstream.title">上游参考</h2>
                 <p data-i18n="build.upstream.desc">Luna Launcher 基于 Prism Launcher，更详细的构建说明可以参考上游文档：</p>
                 <ul class="build-list">
@@ -402,7 +429,7 @@ cmake --install build</code></pre>
                     <li><a href="https://prismlauncher.org/wiki/development/build-instructions/linux/" target="_blank" rel="noopener noreferrer" data-i18n="build.upstream.linux">Linux 构建说明</a></li>
                     <li><a href="https://prismlauncher.org/wiki/development/build-instructions/macos/" target="_blank" rel="noopener noreferrer" data-i18n="build.upstream.macos">macOS 构建说明</a></li>
                 </ul>
-            </section>
+                </div>
 
                 </details>
             </section>
